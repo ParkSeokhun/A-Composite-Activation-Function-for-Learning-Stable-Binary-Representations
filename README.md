@@ -71,7 +71,7 @@ model.eval()    # act(x) = (x > 0).float()
 
 ## Examples
 
-### 1. Quickstart (CPU, ~10 s)
+### 1. Quickstart (CPU)
 
 A small MLP with an HTAF hidden layer on a toy 2-D dataset.
 
@@ -110,14 +110,17 @@ Epoch [10/10] loss: 0.0001  test acc: 94.66%
 
 ## Results
 
-**ICBM:** with binary features, accuracy matches or beats the same backbone with continuous features.
+**ICBM:** average prediction accuracy (%) with and without HTAF at the final layer of the feature extractor (from the paper).
+With binary features, accuracy stays comparable to the same backbone with continuous features.
 
 | Dataset | ResNet + HTAF | ResNet | WideResNet + HTAF | WideResNet | ViT + HTAF | ViT |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| CIFAR-10  | 94.6 | 94.6 | **96.1** | 95.7 | 96.6 | **96.7** |
-| CIFAR-100 | **80.8** | 80.0 | **79.5** | 78.2 | **89.0** | 88.6 |
+| CIFAR-10      | 94.6 | 94.6 | 96.1 | 95.7 | 96.6 | **96.7** |
+| CIFAR-100     | 80.8 | 80.0 | 79.5 | 78.2 | **89.0** | 88.6 |
+| CUB-200       | 74.8 | 74.5 | 77.3 | 77.5 | **88.5** | 87.1 |
+| Tiny ImageNet | 72.2 | 72.1 | 85.4 | 85.7 | 86.6 | **86.7** |
 
-**Heaviside networks:** test accuracy (%) for SNN (SEW-ResNet), BNN (Bi-Real Net), and DHN (WideResNet), averaged over 5 runs.
+**Heaviside networks:** test accuracy (%) for SNN (SEW-ResNet), BNN (Bi-Real Net), and DHN (WideResNet) (from the paper).
 
 | Model | Dataset | HTAF | STE | Scaled Sigmoid |
 |---|---|:-:|:-:|:-:|
